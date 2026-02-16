@@ -1,0 +1,52 @@
+body {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  width: 320px;
+  height: 420px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.front, .inside {
+  width: 100%;
+  height: 100%;
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  position: absolute;
+  backface-visibility: hidden;
+  transition: transform 1s;
+}
+
+.front {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.front h1 {
+  color: #ff4d6d;
+}
+
+.inside {
+  transform: rotateY(180deg);
+  text-align: center;
+  color: #444;
+}
+
+.card.open .front {
+  transform: rotateY(180deg);
+}
+
+.card.open .inside {
+  transform: rotateY(360deg);
+}
